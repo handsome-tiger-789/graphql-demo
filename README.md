@@ -14,6 +14,23 @@ REST API와 GraphQL을 동시에 제공하는 Spring Boot 데모 프로젝트.
 - Lombok
 - Gradle
 
+## 의존성
+
+| 라이브러리 | 버전 | 스코프 | 설명 |
+|---|---|---|---|
+| spring-boot-starter-web | 4.0.2 | implementation | REST API (내장 Tomcat) |
+| spring-boot-starter-graphql | 4.0.2 | implementation | Spring for GraphQL |
+| spring-boot-starter-data-jpa | 4.0.2 | implementation | JPA + Hibernate |
+| querydsl-jpa | 5.1.0 | implementation | QueryDSL JPA (Jakarta) |
+| querydsl-apt | 5.1.0 | annotationProcessor | QueryDSL Q-class 코드 생성 |
+| jakarta.annotation-api | 3.0.0 | annotationProcessor | Jakarta 어노테이션 처리 |
+| jakarta.persistence-api | 3.2.0 | annotationProcessor | Jakarta Persistence 처리 |
+| lombok | 1.18.42 | compileOnly | 보일러플레이트 코드 제거 |
+| h2 | 2.4.240 | runtimeOnly | 인메모리 데이터베이스 |
+| spring-boot-h2console | 4.0.2 | runtimeOnly | H2 웹 콘솔 |
+| spring-boot-starter-test | 4.0.2 | testImplementation | 테스트 프레임워크 |
+| junit-platform-launcher | 6.0.2 | testRuntimeOnly | JUnit 테스트 실행기 |
+
 ## ERD
 
 ```
