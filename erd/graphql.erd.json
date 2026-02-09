@@ -1,0 +1,476 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dineug/erd-editor/main/json-schema/schema.json",
+  "version": "3.0.0",
+  "settings": {
+    "width": 2000,
+    "height": 2000,
+    "scrollTop": -34,
+    "scrollLeft": 0,
+    "zoomLevel": 1,
+    "show": 511,
+    "database": 4,
+    "databaseName": "",
+    "canvasType": "ERD",
+    "language": 1,
+    "tableNameCase": 4,
+    "columnNameCase": 2,
+    "bracketType": 1,
+    "relationshipDataTypeSync": true,
+    "relationshipOptimization": false,
+    "columnOrder": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "maxWidthComment": -1,
+    "ignoreSaveSettings": 0
+  },
+  "doc": {
+    "tableIds": [
+      "BXs76h9akCMP-RYhIlOBS",
+      "0Wpbb5e2jRVXAz_dyOWPX"
+    ],
+    "relationshipIds": [
+      "1wFCMpM_5IqZskgPJVsvH"
+    ],
+    "indexIds": [],
+    "memoIds": []
+  },
+  "collections": {
+    "tableEntities": {
+      "BXs76h9akCMP-RYhIlOBS": {
+        "id": "BXs76h9akCMP-RYhIlOBS",
+        "name": "member",
+        "comment": "사용자",
+        "columnIds": [
+          "Of9E2C4hJtKw3eZXHSQX9",
+          "lvfLzgjJ8KGzw5K1lg7e3",
+          "IEAiybhRLMxicWJo8kabA",
+          "I6-lmSGIWQ6XZV_OgBT1z",
+          "p50pJ5lf05fYOaa6RauEi",
+          "v7AUgaQ_MQe08JiPW3aCk",
+          "2sh2peNpyS35tUGOxo_RA",
+          "fmGO56yIfDRxkh0y7vzq1"
+        ],
+        "seqColumnIds": [
+          "Of9E2C4hJtKw3eZXHSQX9",
+          "lvfLzgjJ8KGzw5K1lg7e3",
+          "IEAiybhRLMxicWJo8kabA",
+          "I6-lmSGIWQ6XZV_OgBT1z",
+          "p50pJ5lf05fYOaa6RauEi",
+          "v7AUgaQ_MQe08JiPW3aCk",
+          "2sh2peNpyS35tUGOxo_RA",
+          "fmGO56yIfDRxkh0y7vzq1"
+        ],
+        "ui": {
+          "x": 116,
+          "y": 85,
+          "zIndex": 2,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": ""
+        },
+        "meta": {
+          "updateAt": 1770618911810,
+          "createAt": 1770618782330
+        }
+      },
+      "0Wpbb5e2jRVXAz_dyOWPX": {
+        "id": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "post",
+        "comment": "게시글",
+        "columnIds": [
+          "wfI9gk_H9Mu2xXyvVFSGU",
+          "OduorpGv60mv3CS7hO-gI",
+          "OxDiISxyNRYsmwajCInE7",
+          "dvwJOad063B5UDJe0qOPf",
+          "RedSqWBfW91BA7cmLgq5z",
+          "E5jeYoy93vjew2i-IiM59",
+          "d1Vo-s7K1xqGGaLk8sKM4",
+          "xef7Gakpb-kPdrSg8gNnG"
+        ],
+        "seqColumnIds": [
+          "wfI9gk_H9Mu2xXyvVFSGU",
+          "OduorpGv60mv3CS7hO-gI",
+          "OxDiISxyNRYsmwajCInE7",
+          "dvwJOad063B5UDJe0qOPf",
+          "RedSqWBfW91BA7cmLgq5z",
+          "E5jeYoy93vjew2i-IiM59",
+          "d1Vo-s7K1xqGGaLk8sKM4",
+          "xef7Gakpb-kPdrSg8gNnG"
+        ],
+        "ui": {
+          "x": 125,
+          "y": 437,
+          "zIndex": 8,
+          "widthName": 60,
+          "widthComment": 60,
+          "color": ""
+        },
+        "meta": {
+          "updateAt": 1770619334266,
+          "createAt": 1770618987154
+        }
+      }
+    },
+    "tableColumnEntities": {
+      "Of9E2C4hJtKw3eZXHSQX9": {
+        "id": "Of9E2C4hJtKw3eZXHSQX9",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "id",
+        "comment": "member PK",
+        "dataType": "BIGINT",
+        "default": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 67,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618823786,
+          "createAt": 1770618790985
+        }
+      },
+      "lvfLzgjJ8KGzw5K1lg7e3": {
+        "id": "lvfLzgjJ8KGzw5K1lg7e3",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "name",
+        "comment": "이름",
+        "dataType": "VARCHAR(20)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 83,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618838255,
+          "createAt": 1770618824366
+        }
+      },
+      "IEAiybhRLMxicWJo8kabA": {
+        "id": "IEAiybhRLMxicWJo8kabA",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "email",
+        "comment": "이메일",
+        "dataType": "VARCHAR(255)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 90,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618848711,
+          "createAt": 1770618826721
+        }
+      },
+      "I6-lmSGIWQ6XZV_OgBT1z": {
+        "id": "I6-lmSGIWQ6XZV_OgBT1z",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "password",
+        "comment": "비밀번호",
+        "dataType": "VARCHAR(255)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 90,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618866256,
+          "createAt": 1770618826856
+        }
+      },
+      "p50pJ5lf05fYOaa6RauEi": {
+        "id": "p50pJ5lf05fYOaa6RauEi",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "birth",
+        "comment": "생년월일",
+        "dataType": "DATE",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619056235,
+          "createAt": 1770618826990
+        }
+      },
+      "v7AUgaQ_MQe08JiPW3aCk": {
+        "id": "v7AUgaQ_MQe08JiPW3aCk",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "del_yn",
+        "comment": "삭제 여부(Y/N)",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 76,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618951343,
+          "createAt": 1770618827095
+        }
+      },
+      "2sh2peNpyS35tUGOxo_RA": {
+        "id": "2sh2peNpyS35tUGOxo_RA",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "created_at",
+        "comment": "생성일",
+        "dataType": "DATETIME",
+        "default": "now()",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 63,
+          "widthComment": 60,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770618966056,
+          "createAt": 1770618911587
+        }
+      },
+      "fmGO56yIfDRxkh0y7vzq1": {
+        "id": "fmGO56yIfDRxkh0y7vzq1",
+        "tableId": "BXs76h9akCMP-RYhIlOBS",
+        "name": "updated_at",
+        "comment": "마지막 수정일",
+        "dataType": "DATETIME",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 67,
+          "widthComment": 68,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619325656,
+          "createAt": 1770618911809
+        }
+      },
+      "wfI9gk_H9Mu2xXyvVFSGU": {
+        "id": "wfI9gk_H9Mu2xXyvVFSGU",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "id",
+        "comment": "post PK",
+        "dataType": "BIGINT",
+        "default": "",
+        "options": 11,
+        "ui": {
+          "keys": 1,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619009203,
+          "createAt": 1770618995492
+        }
+      },
+      "OxDiISxyNRYsmwajCInE7": {
+        "id": "OxDiISxyNRYsmwajCInE7",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "title",
+        "comment": "제목",
+        "dataType": "VARCHAR(100)",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 89,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619020240,
+          "createAt": 1770618997292
+        }
+      },
+      "dvwJOad063B5UDJe0qOPf": {
+        "id": "dvwJOad063B5UDJe0qOPf",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "content",
+        "comment": "내용",
+        "dataType": "TEXT",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619029464,
+          "createAt": 1770619011765
+        }
+      },
+      "RedSqWBfW91BA7cmLgq5z": {
+        "id": "RedSqWBfW91BA7cmLgq5z",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "view_count",
+        "comment": "조회수",
+        "dataType": "INT(10)",
+        "default": "0",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 65,
+          "widthComment": 60,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619261912,
+          "createAt": 1770619011893
+        }
+      },
+      "E5jeYoy93vjew2i-IiM59": {
+        "id": "E5jeYoy93vjew2i-IiM59",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "del_yn",
+        "comment": "삭제 여부(Y/N)",
+        "dataType": "CHAR(1)",
+        "default": "'N'",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 60,
+          "widthComment": 76,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619284825,
+          "createAt": 1770619012036
+        }
+      },
+      "d1Vo-s7K1xqGGaLk8sKM4": {
+        "id": "d1Vo-s7K1xqGGaLk8sKM4",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "created_at",
+        "comment": "생성일",
+        "dataType": "DATETIME",
+        "default": "now()",
+        "options": 8,
+        "ui": {
+          "keys": 0,
+          "widthName": 63,
+          "widthComment": 60,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619302031,
+          "createAt": 1770619012136
+        }
+      },
+      "xef7Gakpb-kPdrSg8gNnG": {
+        "id": "xef7Gakpb-kPdrSg8gNnG",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "updated_at",
+        "comment": "마지막 수정일",
+        "dataType": "DATETIME",
+        "default": "",
+        "options": 0,
+        "ui": {
+          "keys": 0,
+          "widthName": 67,
+          "widthComment": 68,
+          "widthDataType": 61,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619322361,
+          "createAt": 1770619287025
+        }
+      },
+      "OduorpGv60mv3CS7hO-gI": {
+        "id": "OduorpGv60mv3CS7hO-gI",
+        "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+        "name": "member_id",
+        "comment": "member PK",
+        "dataType": "BIGINT",
+        "default": "",
+        "options": 8,
+        "ui": {
+          "keys": 2,
+          "widthName": 65,
+          "widthComment": 67,
+          "widthDataType": 60,
+          "widthDefault": 60
+        },
+        "meta": {
+          "updateAt": 1770619339891,
+          "createAt": 1770619332384
+        }
+      }
+    },
+    "relationshipEntities": {
+      "1wFCMpM_5IqZskgPJVsvH": {
+        "id": "1wFCMpM_5IqZskgPJVsvH",
+        "identification": false,
+        "relationshipType": 4,
+        "startRelationshipType": 2,
+        "start": {
+          "tableId": "BXs76h9akCMP-RYhIlOBS",
+          "columnIds": [
+            "Of9E2C4hJtKw3eZXHSQX9"
+          ],
+          "x": 351.5,
+          "y": 333,
+          "direction": 8
+        },
+        "end": {
+          "tableId": "0Wpbb5e2jRVXAz_dyOWPX",
+          "columnIds": [
+            "OduorpGv60mv3CS7hO-gI"
+          ],
+          "x": 360,
+          "y": 437,
+          "direction": 4
+        },
+        "meta": {
+          "updateAt": 1770619332385,
+          "createAt": 1770619332385
+        }
+      }
+    },
+    "indexEntities": {},
+    "indexColumnEntities": {},
+    "memoEntities": {}
+  }
+}
