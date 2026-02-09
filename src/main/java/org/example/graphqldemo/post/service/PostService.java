@@ -1,6 +1,7 @@
 package org.example.graphqldemo.post.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.graphqldemo.post.dto.PostDto;
 import org.example.graphqldemo.post.dto.PostResponse;
 import org.example.graphqldemo.post.repository.PostRepository;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,12 @@ public class PostService {
     public List<PostResponse> findAll() {
         return postRepository.findAll().stream()
                 .map(PostResponse::from)
+                .toList();
+    }
+
+    public List<PostDto> findAllDto() {
+        return postRepository.findAll().stream()
+                .map(PostDto::from)
                 .toList();
     }
 }

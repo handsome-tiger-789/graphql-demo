@@ -1,3 +1,21 @@
 type Query {
-    hello: String
+    members: [Member!]!
+    posts: [Post!]!
+}
+
+type Member {
+    id: ID!
+    name: String!
+    email: String!
+    birth: String!
+    createdAt: String!
+}
+
+type Post {
+    id: ID!
+    title: String!
+    content: String!
+    viewCount: Int!
+    createdAt: String!
+    member: Member!
 }

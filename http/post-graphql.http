@@ -1,0 +1,107 @@
+### 게시글 전체 조회 - member 포함
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "{ posts { id title content viewCount createdAt member { id name email } } }"
+}
+
+> {%
+    client.test("Status 200 응답", function () {
+        client.assert(response.status === 200, "HTTP 200이 아닙니다.");
+    });
+
+    client.test("posts 데이터 7건 존재", function () {
+        client.assert(response.body.data.posts.length === 7, "게시글 수가 7건이 아닙니다.");
+    });
+
+    client.test("게시글 필드 검증", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.id !== null, "id가 없습니다.");
+        client.assert(post.title !== null, "title이 없습니다.");
+        client.assert(post.content !== null, "content가 없습니다.");
+        client.assert(post.viewCount !== undefined, "viewCount가 없습니다.");
+        client.assert(post.createdAt !== null, "createdAt이 없습니다.");
+    });
+
+    client.test("member 중첩 객체 검증", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.member !== null, "member가 없습니다.");
+        client.assert(post.member.id !== null, "member.id가 없습니다.");
+        client.assert(post.member.name !== null, "member.name이 없습니다.");
+        client.assert(post.member.email !== null, "member.email이 없습니다.");
+    });
+
+    client.test("홍길동 게시글의 member.name 일치", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.member.name === "홍길동", "첫 게시글의 작성자가 홍길동이 아닙니다.");
+    });
+%}
+
+### 게시글 조회 - member name만 선택
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "{ posts { id title member { name } } }"
+}
+
+> {%
+    client.test("필요한 필드만 반환", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.id !== null, "id가 없습니다.");
+        client.assert(post.title !== null, "title이 없습니다.");
+        client.assert(post.content === undefined, "요청하지 않은 content가 포함되었습니다.");
+        client.assert(post.viewCount === undefined, "요청하지 않은 viewCount가 포함되었습니다.");
+    });
+
+    client.test("member는 name만 반환", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.member.name !== null, "member.name이 없습니다.");
+        client.assert(post.member.id === undefined, "요청하지 않은 member.id가 포함되었습니다.");
+        client.assert(post.member.email === undefined, "요청하지 않은 member.email이 포함되었습니다.");
+    });
+%}
+
+### 게시글 조회 - member 없이 게시글만
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "{ posts { id title viewCount } }"
+}
+
+> {%
+    client.test("member 필드 미포함", function () {
+        var post = response.body.data.posts[0];
+        client.assert(post.id !== null, "id가 없습니다.");
+        client.assert(post.title !== null, "title이 없습니다.");
+        client.assert(post.member === undefined, "요청하지 않은 member가 포함되었습니다.");
+    });
+%}
+
+### 게시글 조회 - member의 전체 정보
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "{ posts { id title member { id name email birth createdAt } } }"
+}
+
+> {%
+    client.test("member 전체 필드 반환", function () {
+        var member = response.body.data.posts[0].member;
+        client.assert(member.id !== null, "member.id가 없습니다.");
+        client.assert(member.name !== null, "member.name이 없습니다.");
+        client.assert(member.email !== null, "member.email이 없습니다.");
+        client.assert(member.birth !== null, "member.birth가 없습니다.");
+        client.assert(member.createdAt !== null, "member.createdAt이 없습니다.");
+    });
+
+    client.test("탈퇴 회원 게시글에도 member 정보 존재", function () {
+        var post = response.body.data.posts.find(function (p) { return p.member.name === "박탈퇴"; });
+        client.assert(post !== undefined, "탈퇴 회원의 게시글이 없습니다.");
+    });
+%}
+
+###

@@ -1,6 +1,7 @@
 package org.example.graphqldemo.member.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.graphqldemo.member.dto.MemberDto;
 import org.example.graphqldemo.member.dto.MemberResponse;
 import org.example.graphqldemo.member.repository.MemberRepository;
 import org.springframework.stereotype.Service;
@@ -18,6 +19,12 @@ public class MemberService {
     public List<MemberResponse> findAll() {
         return memberRepository.findAll().stream()
                 .map(MemberResponse::from)
+                .toList();
+    }
+
+    public List<MemberDto> findAllDto() {
+        return memberRepository.findAll().stream()
+                .map(MemberDto::from)
                 .toList();
     }
 }
