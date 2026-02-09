@@ -1,4 +1,4 @@
-package org.example.graphqldemo.config;
+package org.example.graphqldemo.global.config;
 
 import com.querydsl.jpa.impl.JPAQueryFactory;
 import jakarta.persistence.EntityManager;
