@@ -13,8 +13,8 @@ Accept: application/json
         client.assert(Array.isArray(response.body.data), "data가 배열이 아닙니다.");
     });
 
-    client.test("더미 데이터 7건 존재", function () {
-        client.assert(response.body.data.length === 7, "게시글 수가 7건이 아닙니다.");
+    client.test("활성 게시글 5건 존재 (삭제 게시글, 탈퇴 회원 게시글 제외)", function () {
+        client.assert(response.body.data.length === 5, "활성 게시글 수가 5건이 아닙니다.");
     });
 
     client.test("게시글 필드 검증 (첫 번째 게시글)", function () {
@@ -38,10 +38,9 @@ Accept: application/json
         client.assert(post.memberName === "홍길동", "memberId 1의 memberName이 홍길동이 아닙니다.");
     });
 
-    client.test("탈퇴 회원 게시글에도 memberName 존재", function () {
+    client.test("탈퇴 회원 게시글 제외 검증", function () {
         var post = response.body.data.find(function (p) { return p.memberId === 4; });
-        client.assert(post !== undefined, "탈퇴 회원의 게시글이 없습니다.");
-        client.assert(post.memberName === "박탈퇴", "탈퇴 회원의 memberName이 일치하지 않습니다.");
+        client.assert(post === undefined, "탈퇴 회원의 게시글이 포함되어 있습니다.");
     });
 %}
 

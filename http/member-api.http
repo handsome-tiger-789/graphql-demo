@@ -13,8 +13,8 @@ Accept: application/json
         client.assert(Array.isArray(response.body.data), "data가 배열이 아닙니다.");
     });
 
-    client.test("더미 데이터 5건 존재", function () {
-        client.assert(response.body.data.length === 5, "회원 수가 5명이 아닙니다.");
+    client.test("활성 회원 4건 존재 (탈퇴 회원 제외)", function () {
+        client.assert(response.body.data.length === 4, "활성 회원 수가 4명이 아닙니다.");
     });
 
     client.test("회원 필드 검증 (첫 번째 회원)", function () {

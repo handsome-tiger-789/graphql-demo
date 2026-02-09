@@ -17,13 +17,13 @@ public class MemberService {
     private final MemberRepository memberRepository;
 
     public List<MemberResponse> findAll() {
-        return memberRepository.findAll().stream()
+        return memberRepository.findByDelYnOrderByIdAsc("N").stream()
                 .map(MemberResponse::from)
                 .toList();
     }
 
     public List<MemberDto> findAllDto() {
-        return memberRepository.findAll().stream()
+        return memberRepository.findByDelYnOrderByIdAsc("N").stream()
                 .map(MemberDto::from)
                 .toList();
     }

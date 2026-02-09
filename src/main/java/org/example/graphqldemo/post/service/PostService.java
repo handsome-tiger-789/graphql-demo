@@ -17,13 +17,13 @@ public class PostService {
     private final PostRepository postRepository;
 
     public List<PostResponse> findAll() {
-        return postRepository.findAll().stream()
+        return postRepository.findAllActiveWithMember().stream()
                 .map(PostResponse::from)
                 .toList();
     }
 
     public List<PostDto> findAllDto() {
-        return postRepository.findAll().stream()
+        return postRepository.findAllActiveWithMember().stream()
                 .map(PostDto::from)
                 .toList();
     }
