@@ -1,0 +1,35 @@
+### 회원 전체 조회
+GET http://localhost:8080/api/members
+Accept: application/json
+
+> {%
+    client.test("Status 200 응답", function () {
+        client.assert(response.status === 200, "HTTP 200이 아닙니다.");
+    });
+
+    client.test("응답 구조 검증", function () {
+        client.assert(response.body.status === 200, "status가 200이 아닙니다.");
+        client.assert(response.body.message === "SUCCESS", "message가 SUCCESS가 아닙니다.");
+        client.assert(Array.isArray(response.body.data), "data가 배열이 아닙니다.");
+    });
+
+    client.test("더미 데이터 5건 존재", function () {
+        client.assert(response.body.data.length === 5, "회원 수가 5명이 아닙니다.");
+    });
+
+    client.test("회원 필드 검증 (첫 번째 회원)", function () {
+        var member = response.body.data[0];
+        client.assert(member.id !== null, "id가 없습니다.");
+        client.assert(member.name !== null, "name이 없습니다.");
+        client.assert(member.email !== null, "email이 없습니다.");
+        client.assert(member.birth !== null, "birth가 없습니다.");
+        client.assert(member.createdAt !== null, "createdAt이 없습니다.");
+    });
+
+    client.test("password 미노출 검증", function () {
+        var member = response.body.data[0];
+        client.assert(member.password === undefined, "password가 노출되고 있습니다.");
+    });
+%}
+
+###
