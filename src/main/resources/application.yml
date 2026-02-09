@@ -24,6 +24,12 @@ spring:
         format_sql: true
         default_batch_fetch_size: 100
     show-sql: true
+    defer-datasource-initialization: true
+
+  # SQL Init
+  sql:
+    init:
+      mode: always
 
   # GraphQL
   graphql:
