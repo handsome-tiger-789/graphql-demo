@@ -10,7 +10,7 @@ REST API와 GraphQL을 동시에 제공하는 Spring Boot 데모 프로젝트.
 - Spring for GraphQL
 - Spring Data JPA
 - QueryDSL 5.1.0
-- H2 Database (인메모리)
+- H2 Database (파일 기반)
 - Lombok
 - Gradle
 
@@ -174,19 +174,25 @@ type Post {
 - REST `/api/posts` 응답에는 `memberId`, `memberName`이 항상 포함
 - GraphQL에서는 `member` 필드를 요청하지 않으면 회원 정보 없이 게시글만 반환
 
-## 더미 데이터
+## 데이터베이스
 
-앱 실행 시 `data.sql`로 자동 초기화된다.
+- H2 파일 기반 DB (`./data/graphql-demo.mv.db`)
+- `ddl-auto: update` — 엔티티 변경 시 스키마 자동 반영, 기존 데이터 유지
+- `sql.init.mode: never` — `data.sql` 자동 실행 안 함
 
-| 회원 | 상태 | 게시글 수 |
-|------|------|-----------|
-| 홍길동 | 활성 | 2 |
-| 김영희 | 활성 | 1 |
-| 이철수 | 활성 | 2 (1건 삭제) |
-| 박탈퇴 | 탈퇴 | 1 (조회 제외) |
-| 최신입 | 활성 | 1 |
+### 초기 데이터 설정
+
+최초 실행 시 테이블만 생성되고 데이터는 비어 있다. `data.sql`의 내용을 H2 콘솔이나 IntelliJ Database에서 직접 실행해야 한다.
+
+1. 앱 실행
+2. H2 콘솔(http://localhost:8080/h2-console) 또는 IntelliJ Database 접속
+   - JDBC URL: `jdbc:h2:file:{프로젝트 절대경로}/data/graphql-demo;AUTO_SERVER=TRUE`
+   - User: `sa` / Password: (없음)
+3. `src/main/resources/data.sql` 내용을 복사하여 실행
+
+이후 재시작해도 데이터는 유지된다.
 
 ## 기타
 
-- H2 콘솔: http://localhost:8080/h2-console (JDBC URL: `jdbc:h2:mem:graphql-demo`)
+- H2 콘솔: http://localhost:8080/h2-console (JDBC URL: `jdbc:h2:file:./data/graphql-demo`)
 - HTTP 테스트 파일: `http/` 디렉터리 (IntelliJ HTTP Client)

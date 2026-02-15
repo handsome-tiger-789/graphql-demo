@@ -6,6 +6,18 @@ import org.example.graphqldemo.member.entity.Member;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * GraphQL 응답용 회원 DTO(Data Transfer Object).
+ *
+ * <p>GraphQL 쿼리 응답에 사용되는 회원 정보를 담는 불변 레코드 클래스.
+ * {@link Member} 엔티티에서 필요한 필드만 추출하여 전달한다.</p>
+ *
+ * @param id        회원 고유 식별자
+ * @param name      회원 이름
+ * @param email     회원 이메일
+ * @param birth     회원 생년월일
+ * @param createdAt 회원 생성일시
+ */
 @Builder
 public record MemberDto(
         Long id,
@@ -14,6 +26,12 @@ public record MemberDto(
         LocalDate birth,
         LocalDateTime createdAt
 ) {
+    /**
+     * {@link Member} 엔티티를 {@link MemberDto}로 변환하는 팩토리 메서드.
+     *
+     * @param member 변환할 회원 엔티티
+     * @return 회원 정보가 담긴 DTO
+     */
     public static MemberDto from(Member member) {
         return MemberDto.builder()
                 .id(member.getId())

@@ -182,4 +182,7 @@ gradle-app.setting
 # Java heap dump
 *.hprof
 
+# H2 Database files
+/data/
+
 # End of https://www.toptal.com/developers/gitignore/api/java,git,intellij,gradle
