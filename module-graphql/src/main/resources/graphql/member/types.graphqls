@@ -13,10 +13,10 @@ input MemberUpdateInput {
 }
 
 type MemberResponse {
-    id: ID
-    name: String
-    email: String
-    birth: String
-    createdAt: String
+    id: ID!
+    name: String!
+    email: String!
+    birth: String!
+    createdAt: String!
     updatedAt: String
 }
