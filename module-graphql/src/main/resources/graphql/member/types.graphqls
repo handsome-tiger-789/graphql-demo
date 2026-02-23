@@ -1,0 +1,22 @@
+input MemberCreateInput {
+    name: String
+    email: String
+    password: String
+    birth: String
+}
+
+input MemberUpdateInput {
+    name: String
+    email: String
+    password: String
+    birth: String
+}
+
+type MemberResponse {
+    id: ID
+    name: String
+    email: String
+    birth: String
+    createdAt: String
+    updatedAt: String
+}

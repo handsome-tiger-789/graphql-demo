@@ -65,4 +65,11 @@ public class Member extends BaseEntity {
         this.password = password;
         this.birth = birth;
     }
+
+    public void update(String name, String email, String password, LocalDate birth) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.birth = birth;
+    }
 }

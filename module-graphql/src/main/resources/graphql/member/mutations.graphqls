@@ -1,0 +1,5 @@
+type Mutation {
+    createMember(input: MemberCreateInput!): MemberResponse
+    updateMember(id: ID!, input: MemberUpdateInput!): MemberResponse
+    deleteMember(id: ID!): Boolean
+}
