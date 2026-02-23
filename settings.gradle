@@ -1,4 +1,5 @@
 rootProject.name = 'graphql-demo-diff'
 
+include 'module-core'
 include 'module-rest'
 include 'module-graphql'
