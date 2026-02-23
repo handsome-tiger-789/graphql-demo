@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: module-rest
+server:
+  port: 8080

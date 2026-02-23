@@ -1,0 +1,4 @@
+rootProject.name = 'graphql-demo-diff'
+
+include 'module-rest'
+include 'module-graphql'
